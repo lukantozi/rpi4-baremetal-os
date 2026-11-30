@@ -9,7 +9,7 @@ void term_putc(unsigned char c);
 void term_puts(const char *str);
 void term_newline(void);
 void term_newline_cli(void);
-int term_set_border(int on);
+int term_set_border(const char *c);
 void term_clear(void);
 void term_put_uint32(unsigned int data);
 void term_put_mac_address(void);

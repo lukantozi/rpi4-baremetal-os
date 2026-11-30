@@ -17,18 +17,27 @@ void clear_cmd(void)
     command_len = 0;
 }
 
-int func_clear(int st)
+int func_clear(const char *args)
 {
-    (void)st;
+    (void)args;
     uart0_send_string("from command process, should clear\r\n");
     term_clear();
     term_puts("> ");
     return 0;
 }
 
-int func_info(int st)
+int func_echo(const char *args)
 {
-    (void)st;
+    term_newline();
+    term_puts(args);
+    term_newline();
+    term_puts("> ");
+    return 0;
+}
+
+int func_info(const char *args)
+{
+    (void)args;
     term_newline();
     term_puts("Board firmware: ");
     term_put_uint32(board.firmware);
@@ -39,18 +48,22 @@ int func_info(int st)
 }
 
 static const Cmd_entry cmds[] = {
+    {.label="border", .func=term_set_border},
     {.label="clear", .func=func_clear},
-    {.label="border on", .func=term_set_border, .arg=1},
-    {.label="border off", .func=term_set_border, .arg=0},
+    {.label="echo", .func=func_echo},
     {.label="info", .func=func_info},
 };
 
-int process_cmd(unsigned char c)
+int process_cmd(const char *full)
 {
     int len = sizeof(cmds) / sizeof(cmds[0]);
+    const char *command = full;
+    const char *space = strchr(full, ' ');
+    int cmdlen = space == NULL ? strlen(command) : space - command;
+
     for (int i = 0; i < len; i++) {
-        if (strcmp(cmds[i].label, (const char*)command) == 1)
-            return cmds[i].func(cmds[i].arg);
+      if (strlen(cmds[i].label) == cmdlen && memcmp(cmds[i].label, command, cmdlen) == 0)
+          return cmds[i].func(space == NULL ? NULL : space + 1);
     }
     return -1;
 }
@@ -68,7 +81,7 @@ void process_key(unsigned char c)
             uart0_send_string("\r\n");
             uart0_send_string((const char *)command);
             uart0_send_string("\r\n");
-            if (process_cmd(c) != 0)
+            if (process_cmd((const char *)command) != 0)
                 term_newline_cli();
             clear_cmd();
             break;
