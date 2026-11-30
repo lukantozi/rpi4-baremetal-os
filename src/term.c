@@ -5,6 +5,7 @@
 #include "font.h"
 #include "info.h"
 #include "timer.h"
+#include "utils.h"
 
 int cursor_row = 0;
 int cursor_col = 0;
@@ -79,9 +80,19 @@ void term_newline_cli()
     term_puts("> ");
 }
 
-int term_set_border(int on)
+int term_set_border(const char *c)
 {
-    return draw_rect_frame(0, 0, display.width, display.height, on ? RED : BLACK);
+  int color;
+
+  if (0 == strcmp(c, "on")) {
+    color = RED;
+  } else if (0 == strcmp(c, "off")) {
+    color = BLACK;
+  } else {
+    return -1;
+  }
+
+  return draw_rect_frame(0, 0, display.width, display.height, color);
 }
 
 void term_clear(void)

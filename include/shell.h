@@ -9,8 +9,7 @@ int detect_arrow(unsigned char c);
 
 typedef struct {
     const char *label;
-    int (*func)(int);
-    int arg;
+    int (*func)(const char *);
 } Cmd_entry;
 
 #endif
