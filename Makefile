@@ -3,7 +3,8 @@ KERNEL := kernel8.img
 
 BUILD := build
 SRC := src
-DATA := bcm2711-rpi-4-b.dtb cmdline.txt  config.txt  fixup4.dat  start4.elf
+FIRMWARE := firmware
+BOOT := cmdline.txt  config.txt
 
 CFLAGS := -Wall -nostdlib -nostartfiles -ffreestanding -Iinclude -mgeneral-regs-only -MMD -MP
 ASFLAGS := -Iinclude
@@ -13,7 +14,7 @@ OBJS := $(patsubst $(SRC)/%.c,$(BUILD)/%_c.o,$(wildcard $(SRC)/*.c)) \
 GENERIC ?= 0
 
 QEMU	:= qemu-system-aarch64
-QFLAGS	:= -machine raspi4b -cpu cortex-a72 -dtb bcm2711-rpi-4-b.dtb -m 2G -kernel $(KERNEL) \
+QFLAGS	:= -machine raspi4b -cpu cortex-a72 -dtb firmware/bcm2711-rpi-4-b.dtb -m 2G -kernel $(KERNEL) \
 		   -serial stdio -drive format=raw,file=rpi4.img -display gtk
 
 .PHONY: all qemu flash run clean
@@ -49,9 +50,9 @@ qemu: $(KERNEL) rpi4.img
 rpi4.img:
 	qemu-img create -f raw rpi4.img 8G
 
-flash: $(KERNEL) $(DATA)
+flash: $(KERNEL) $(BOOT) $(FIRMWARE)
 	udisksctl mount -b /dev/sdb1
-	cp $(KERNEL) $(DATA) /run/media/$(USER)/RPIBOOT
+	cp $(KERNEL) $(BOOT) $(FIRMWARE) /run/media/$(USER)/RPIBOOT
 	sync
 	udisksctl unmount -b /dev/sdb1
 

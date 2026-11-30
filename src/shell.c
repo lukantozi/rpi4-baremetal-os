@@ -62,7 +62,8 @@ int process_cmd(const char *full)
     int cmdlen = space == NULL ? strlen(command) : space - command;
 
     for (int i = 0; i < len; i++) {
-      if (strlen(cmds[i].label) == cmdlen && memcmp(cmds[i].label, command, cmdlen) == 0)
+      if (strlen(cmds[i].label) == cmdlen &&
+              memcmp(cmds[i].label, command, cmdlen) == 0)
           return cmds[i].func(space == NULL ? NULL : space + 1);
     }
     return -1;

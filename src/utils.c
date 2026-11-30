@@ -68,27 +68,26 @@ int strcmp(const char *s1, const char *s2)
     return 0;
 }
 
-char * strchr(const char *s, int c) {
-  while (*s) {
-    if (*s == c) {
-      return s;
+char *strchr(const char *s, int c)
+{
+    while (*s) {
+        if (*s == c) {
+            return s;
+        }
+        s++;
     }
-    s++;
-  }
-  return NULL;
+    return NULL;
 }
 
 int memcmp(const void *a, const void *b, size_t n)
 {
-  for (size_t i = 0; i < n; i++) {
-    if (((char *)a)[i] < ((char *)b)[i]) 
-      {
-        return -1;
-      }
-    if (((char *)a)[i] > ((char *)b)[i]) 
-      {
-        return 1;
-      }
-  }
-  return 0;
+    for (size_t i = 0; i < n; i++) {
+        if (((char *)a)[i] < ((char *)b)[i]) {
+            return -1;
+        }
+        if (((char *)a)[i] > ((char *)b)[i]) {
+            return 1;
+        }
+    }
+    return 0;
 }
