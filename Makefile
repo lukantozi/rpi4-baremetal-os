@@ -4,7 +4,7 @@ KERNEL := kernel8.img
 BUILD := build
 SRC := src
 FIRMWARE := firmware
-BOOT := cmdline.txt  config.txt
+BOOT := boot
 
 CFLAGS := -Wall -nostdlib -nostartfiles -ffreestanding -Iinclude -mgeneral-regs-only -MMD -MP
 ASFLAGS := -Iinclude

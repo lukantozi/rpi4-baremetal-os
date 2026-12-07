@@ -15,7 +15,7 @@ typedef struct {
     unsigned long serial;
 } Board;
 
-void board_info(void);
+int board_info(void);
 extern Display display;
 extern Board board;
 

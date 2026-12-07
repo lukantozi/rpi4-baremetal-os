@@ -8,10 +8,14 @@
 #define MB_GET_PITCH            0x00040008
 #define MB_SET_OFFSET           0x00048009
 
-void fb_init(void);
+int fb_init(void);
 int draw_pixel(int x, int y, unsigned int col);
 int draw_char(int x, int y, unsigned char c, unsigned int col);
 int draw_block(int x, int y, unsigned int col);
+
+#define HEIGHT 800
+#define WIDTH  600
+#define BGR    0
 
 void uart0_send_string(const char *s);
 #define PIXEL_VALIDATE(x, y)                                         \

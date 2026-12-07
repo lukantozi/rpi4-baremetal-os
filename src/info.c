@@ -8,7 +8,7 @@
 Display display;
 Board board;
 
-void board_info(void)
+int board_info(void)
 {
     mailbox_begin();
     unsigned int firm = mailbox_add_tag(MB_GET_FIRMV, 4);
@@ -28,20 +28,33 @@ void board_info(void)
     mailbox_write(MAIL_CHANNEL_ARM_VC, mb_addr_req);
     unsigned int mb_addr_resp = mailbox_read(MAIL_CHANNEL_ARM_VC);
 
-    if (mb_addr_resp == mb_addr_req
-            && mailbox[1] == MB_REQ_OK
-            && mailbox[firm-1] == (MB_REQ_OK | 0x4)
-            && mailbox[mac-1] == (MB_REQ_OK | 0x6)
-            /*&& mailbox[ser-1] == (MB_REQ_OK | 0x8)*/) {
-        uart0_send_string("[Board Info] Response OK\r\n");
-        board.firmware = mailbox[firm];
-        board.mac = mailbox[mac] | ((unsigned long)(mailbox[mac+1] & 0xffff) << 32);
-        board.serial = ((unsigned long)mailbox[ser+1] << 32) | mailbox[ser];
-
-        uart0_send_firmware_revision();
-        uart0_send_mac_address();
-        uart0_send_board_serial();
-    } else {
-        uart0_send_string("[Board Info] Response BAD\r\n");
+    if (mb_addr_resp != mb_addr_req) {
+        uart0_send_string("[Board Info] Addr ERR\r\n");
+        return -1;
     }
+    if (mailbox[1] != MB_REQ_OK) {
+        uart0_send_string("[Board Info] Response ERR\r\n");
+        return -1;
+    }
+    if (mailbox[firm-1] != (MB_REQ_OK | 0x4)) {
+        uart0_send_string("[Board Info] Frimware ERR\r\n");
+        return -1;
+    }
+    if (mailbox[mac-1] != (MB_REQ_OK | 0x6)) {
+        uart0_send_string("[Board Info] MAC ERR\r\n");
+        return -1;
+    }
+    if (mailbox[ser-1] == (MB_REQ_OK | 0x8)) {
+        uart0_send_string("[Board Info] Serial ERR\r\n");
+        return -1;
+    }
+    uart0_send_string("[Board Info] OK\r\n");
+    board.firmware = mailbox[firm];
+    board.mac = mailbox[mac] | ((unsigned long)(mailbox[mac+1] & 0xffff) << 32);
+    board.serial = ((unsigned long)mailbox[ser+1] << 32) | mailbox[ser];
+
+    uart0_send_firmware_revision();
+    uart0_send_mac_address();
+    uart0_send_board_serial();
+    return 1;
 }

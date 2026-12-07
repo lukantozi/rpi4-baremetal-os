@@ -43,17 +43,16 @@ void draw_color_band(void)
 {
     int colors = 16;
     int color_width = 20;
-    int band_xpos = display.width - colors * color_width - 10;
+    int band_xpos = display.width - colors * color_width - 1;
     int band_height = 50;
-    int band_ypos = 10;
+    int band_ypos = 1;
     int next_xpos = band_xpos;
 
     for (int i = 15; i >= 0; i--) {
-        draw_rect(next_xpos, band_ypos, color_width, band_height, i);
+        draw_rect(next_xpos, band_ypos, color_width, band_height, 15 - i);
         next_xpos += color_width;
     }
     draw_rect_frame(1000, 100, 200, 200, 1);
-    draw_rect_frame(band_xpos-1, 0, next_xpos+2, band_height+1, 1);
 }
 
 int clamp(int x, int y)

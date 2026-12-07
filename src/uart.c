@@ -148,7 +148,6 @@ void uart0_send_board_serial(void)
     uart0_send_string("\r\n");
 }
 
-
 void uart0_handle(void)
 {
     if (read_reg32(UART0_MIS) & (1 << 4)) {

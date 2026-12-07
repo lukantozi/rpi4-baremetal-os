@@ -44,7 +44,36 @@ int func_info(const char *args)
     term_newline();
     term_puts("Board mac addr: ");
     term_put_mac_address();
-    return 1;
+    term_newline_cli();
+    return 0;
+}
+
+int func_end(const char *args)
+{
+    (void)args;
+    term_cursor_end();
+    return 0;
+}
+
+int func_top(const char *args)
+{
+    (void)args;
+    term_cursor_top();
+    return 0;
+}
+
+int func_up(const char *args)
+{
+    (void)args;
+    term_cursor_up();
+    return 0;
+}
+
+int func_scroll(const char *args)
+{
+    (void)args;
+    term_scroll();
+    return 0;
 }
 
 static const Cmd_entry cmds[] = {
@@ -52,6 +81,10 @@ static const Cmd_entry cmds[] = {
     {.label="clear", .func=func_clear},
     {.label="echo", .func=func_echo},
     {.label="info", .func=func_info},
+    {.label="end", .func=func_end},
+    {.label="top", .func=func_top},
+    {.label="up", .func=func_up},
+    {.label="scroll", .func=func_scroll},
 };
 
 int process_cmd(const char *full)
@@ -85,6 +118,10 @@ void process_key(unsigned char c)
             if (process_cmd((const char *)command) != 0)
                 term_newline_cli();
             clear_cmd();
+            break;
+        case '}':
+            uart0_send_string("}\r\n");
+            term_cursor_up();
             break;
         default: // write char
             command[command_len++] = c;

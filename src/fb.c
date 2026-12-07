@@ -7,7 +7,7 @@
 #include "uart.h"
 #include "utils.h"
 
-void fb_init(void)
+int fb_init(void)
 {
     mailbox_begin();
 
@@ -16,18 +16,18 @@ void fb_init(void)
     mailbox[offset+1] = 0; // y
 
     unsigned int phys = mailbox_add_tag(MB_SET_PDISPLAY, 8);
-    mailbox[phys] = 1920;
-    mailbox[phys+1] = 1200;
+    mailbox[phys] = HEIGHT;
+    mailbox[phys+1] = WIDTH;
 
     unsigned int virt = mailbox_add_tag(MB_SET_VDISPLAY, 8);
-    mailbox[virt] = 1920;
-    mailbox[virt+1] = 1200;
+    mailbox[virt] = HEIGHT;
+    mailbox[virt+1] = WIDTH;
 
     unsigned int depth = mailbox_add_tag(MB_SET_DEPTH, 4);
     mailbox[depth] = 32; // bits per pix
 
     unsigned int ord = mailbox_add_tag(MB_SET_ORDER, 4);
-    mailbox[ord] = 0; // BGR*
+    mailbox[ord] = BGR;
 
     unsigned int buf = mailbox_add_tag(MB_ALLOC_BUFFER, 8);
     mailbox[buf] = 16;   // 16-char fb align
@@ -42,18 +42,27 @@ void fb_init(void)
     mailbox_write(MAIL_CHANNEL_ARM_VC, mb_addr_req);
     unsigned int mb_addr_resp = mailbox_read(MAIL_CHANNEL_ARM_VC);
 
-    if (mb_addr_resp == mb_addr_req && mailbox[depth] == 32 && mailbox[buf]) {
-        uart0_send_string("[Frame Buffer] Response OK\r\n");
-        display.width = mailbox[phys];
-        display.height = mailbox[phys+1];
-        display.pixord = mailbox[ord];
-        display.buffer = (unsigned char *)(long) mailbox[buf];
-        display.pitch = mailbox[ptch];
-        display_offset_show();
+    // add more checks
+    if (mb_addr_resp != mb_addr_req) {
+        uart0_send_string("[Frame Buffer] Addr ERR\r\n");
+        return -1;
     }
-    else {
-        uart0_send_string("[Frame Buffer] Response BAD\r\n");
+    if (mailbox[depth] != 32) {
+        uart0_send_string("[Frame Buffer] Depth ERR\r\n");
+        return -1;
     }
+    if (!mailbox[buf]) {
+        uart0_send_string("[Frame Buffer] Buf ERR\r\n");
+        return -1;
+    }
+    uart0_send_string("[Frame Buffer] Response OK\r\n");
+    display.width = mailbox[phys];
+    display.height = mailbox[phys+1];
+    display.pixord = mailbox[ord];
+    display.buffer = (unsigned char *)(long) mailbox[buf];
+    display.pitch = mailbox[ptch];
+    display_offset_show();
+    return 1;
 }
 
 int draw_pixel(int x, int y, unsigned int col)

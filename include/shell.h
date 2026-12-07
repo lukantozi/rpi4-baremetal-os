@@ -12,4 +12,6 @@ typedef struct {
     int (*func)(const char *);
 } Cmd_entry;
 
+extern int cursor_row;
+
 #endif

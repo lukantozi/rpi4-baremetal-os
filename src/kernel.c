@@ -46,11 +46,12 @@ Rect *rect;
 void display_show(void)
 {
     term_init();
-    draw_rect(10, 200, 50, 50, GREEN);
-    *rect = create_rect(100, 100, 200, 200, BLUE);
-    draw_rect(rect->x_st, rect->y_st, rect->width, rect->height, rect->col);
+    // draw_rect(10, 200, 50, 50, GREEN);
+    // *rect = create_rect(100, 100, 200, 200, BLUE);
+    // *rect = create_rect(100, 100, 50, 50, BLUE);
+    // draw_rect(rect->x_st, rect->y_st, rect->width, rect->height, rect->col);
     draw_rect_frame(0, 0, display.width, display.height, 1);
-    draw_color_band();
+    // draw_color_band();
 }
 
 void kernel_main(void)
