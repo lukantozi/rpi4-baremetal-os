@@ -22,13 +22,17 @@ extern int symb_xn;
 extern int symb_yn;
 extern int line_end[];
 
-#define XSTEP 8
-#define YSTEP 12
-#define XSTART 10
-#define YSTART 10
+/* TODO: do proper scaling */
+#define YSCALE (display.height / 600)
+#define XSCALE (display.width / 800)
+#define SCALE ((XSCALE) < (YSCALE) ? (XSCALE) : (YSCALE))
+#define XSTEP (8 * (SCALE))
+#define YSTEP (12 * (SCALE))
+#define XSTART (5 * (SCALE))
+#define YSTART (5 * (SCALE))
 #define NEWLINE 0
 #define LINES_MAX ((display.height) / (YSTEP))
 #define LINES_LIMIT ((LINES_MAX) - 2)
-#define LINE_EDGE ((display.width) - 15)
+#define LINE_EDGE ((display.width) - (display.width / 128))
 
 #endif

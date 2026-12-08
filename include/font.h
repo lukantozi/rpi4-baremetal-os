@@ -24,6 +24,9 @@
 #define LBLUE_ 14
 #define WHITE 15
 
+#define BACKGND (DGREY)
+#define FOREGND (WHITE)
+
 // https://github.com/dhepper/font8x8/blob/master/font8x8_basic.h
 extern const unsigned char font8x8_basic[GLYPH_NUM][GLYPH_BYTES];
 extern const unsigned int base16[];

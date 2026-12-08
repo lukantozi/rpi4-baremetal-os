@@ -55,20 +55,6 @@ int func_end(const char *args)
     return 0;
 }
 
-int func_top(const char *args)
-{
-    (void)args;
-    term_cursor_top();
-    return 0;
-}
-
-int func_up(const char *args)
-{
-    (void)args;
-    term_cursor_up();
-    return 0;
-}
-
 int func_scroll(const char *args)
 {
     (void)args;
@@ -82,8 +68,6 @@ static const Cmd_entry cmds[] = {
     {.label="echo", .func=func_echo},
     {.label="info", .func=func_info},
     {.label="end", .func=func_end},
-    {.label="top", .func=func_top},
-    {.label="up", .func=func_up},
     {.label="scroll", .func=func_scroll},
 };
 
@@ -118,10 +102,6 @@ void process_key(unsigned char c)
             if (process_cmd((const char *)command) != 0)
                 term_newline_cli();
             clear_cmd();
-            break;
-        case '}':
-            uart0_send_string("}\r\n");
-            term_cursor_up();
             break;
         default: // write char
             command[command_len++] = c;

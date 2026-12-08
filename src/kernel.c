@@ -43,15 +43,16 @@ void gic_init(void)
 
 Rect *rect;
 
-void display_show(void)
+void display_playground(void)
 {
-    term_init();
-    // draw_rect(10, 200, 50, 50, GREEN);
-    // *rect = create_rect(100, 100, 200, 200, BLUE);
-    // *rect = create_rect(100, 100, 50, 50, BLUE);
-    // draw_rect(rect->x_st, rect->y_st, rect->width, rect->height, rect->col);
-    draw_rect_frame(0, 0, display.width, display.height, 1);
-    // draw_color_band();
+#if 0
+    draw_rect(10, 200, 50, 50, GREEN);
+    *rect = create_rect(100, 100, 200, 200, BLUE);
+    *rect = create_rect(100, 100, 50, 50, BLUE);
+    draw_rect(rect->x_st, rect->y_st, rect->width, rect->height, rect->col);
+    draw_rect_frame(0, 0, display.width, display.height, RED);
+    draw_color_band();
+#endif
 }
 
 void kernel_main(void)
@@ -76,7 +77,7 @@ void kernel_main(void)
 #if 0
     INIT_CPUS;
 #else
-    display_show();
+    term_init();
     while (1) {
         term_cursor_blink();
     }

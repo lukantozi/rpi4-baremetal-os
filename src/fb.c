@@ -16,12 +16,12 @@ int fb_init(void)
     mailbox[offset+1] = 0; // y
 
     unsigned int phys = mailbox_add_tag(MB_SET_PDISPLAY, 8);
-    mailbox[phys] = HEIGHT;
-    mailbox[phys+1] = WIDTH;
+    mailbox[phys] = WIDTH;
+    mailbox[phys+1] = HEIGHT;
 
     unsigned int virt = mailbox_add_tag(MB_SET_VDISPLAY, 8);
-    mailbox[virt] = HEIGHT;
-    mailbox[virt+1] = WIDTH;
+    mailbox[virt] = WIDTH;
+    mailbox[virt+1] = HEIGHT;
 
     unsigned int depth = mailbox_add_tag(MB_SET_DEPTH, 4);
     mailbox[depth] = 32; // bits per pix
@@ -79,7 +79,8 @@ int draw_char(int x, int y, unsigned char c, unsigned int col)
     int offset = (c % GLYPH_NUM) * GLYPH_BYTES;
     unsigned char *symbol = (unsigned char *)&font8x8_basic + offset;
     const unsigned int fg = col & 0x0f;
-    const unsigned int bg = (col & 0xf0) >> 4;
+    // const unsigned int bg = (col & (((BACKGND) == (BLACK)) ? 0xf0 : 0x80)) >> 4;
+    const unsigned int bg = BACKGND == BLACK ? 0x0f : 0x08;
     unsigned char px_col;
 
     for (int yp = 0; yp < GLYPH_HEIGHT; yp++) {

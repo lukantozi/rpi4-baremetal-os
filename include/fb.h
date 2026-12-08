@@ -13,8 +13,8 @@ int draw_pixel(int x, int y, unsigned int col);
 int draw_char(int x, int y, unsigned char c, unsigned int col);
 int draw_block(int x, int y, unsigned int col);
 
-#define HEIGHT 800
-#define WIDTH  600
+#define WIDTH  800
+#define HEIGHT 600
 #define BGR    0
 
 void uart0_send_string(const char *s);

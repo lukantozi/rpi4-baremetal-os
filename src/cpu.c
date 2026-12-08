@@ -12,7 +12,6 @@ void cpu1(void)
 {
     delay(80);
     uart0_send_string("[CPU1] Activated\r\n");
-    display_show();
     int curr_el = get_current_el();
     REPORT_EL(curr_el, uart0);
 }
@@ -32,7 +31,7 @@ void cpu3(void)
     int curr_el = get_current_el();
     REPORT_EL(curr_el, uart0);
     uart0_send_string("Type: ");
-    display_show();
+    term_init();
     while (1) {
         term_cursor_blink();
     }

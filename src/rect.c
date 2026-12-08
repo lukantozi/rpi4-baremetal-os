@@ -71,7 +71,7 @@ int move_rect_up(Rect *rect, int step)
     if (step == 0)
         return -1;
     if (draw_rect(rect->x_st, rect->y_st - step, rect->width, step, rect->col) == 1) {
-        if (draw_rect(rect->x_st, rect->y_st + rect->height - step, rect->width, step, BLACK) == 0)
+        if (draw_rect(rect->x_st, rect->y_st + rect->height - step, rect->width, step, BACKGND) == 0)
             return -1;
         rect->y_st -= step;
         return 1;
@@ -89,7 +89,7 @@ int move_rect_down(Rect *rect, int step)
         return -1;
     step = clamp(step, rect_to_bottom);
     if (draw_rect(rect->x_st, rect->y_st + rect->height, rect->width, step, rect->col) == 1) {
-        if (draw_rect(rect->x_st, rect->y_st, rect->width, step, BLACK) == 0)
+        if (draw_rect(rect->x_st, rect->y_st, rect->width, step, BACKGND) == 0)
             return -1;
         rect->y_st += step;
         return 1;
@@ -108,7 +108,7 @@ int move_rect_left(Rect *rect, int step)
     if (step == 0)
         return -1;
     if (draw_rect(rxst - step, rect->y_st, step, rect->height, rect->col) == 1) {
-        if (draw_rect(rxst + rwidth - step, rect->y_st, step, rect->height, BLACK) == 0)
+        if (draw_rect(rxst + rwidth - step, rect->y_st, step, rect->height, BACKGND) == 0)
             return -1;
         rect->x_st -= step;
         return 1;
@@ -126,7 +126,7 @@ int move_rect_right(Rect *rect, int step)
         return -1;
     step = clamp(step, rect_to_right);
     if (draw_rect(rect->x_st + rect->width, rect->y_st, step, rect->height, rect->col) == 1) {
-        if (draw_rect(rect->x_st, rect->y_st, step, rect->height, BLACK) == 0)
+        if (draw_rect(rect->x_st, rect->y_st, step, rect->height, BACKGND) == 0)
             return -1;
         rect->x_st += step;
         return 1;

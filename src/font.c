@@ -9,7 +9,7 @@ const unsigned int base16[16] = {
     0xa16a94, // pink/purple
     0xb5e4f4, // light blue
     0xa5a2a2, // light grey
-    0x5c5855, // dark grey
+    0x262626, // dark grey
     0xdb2d20, // red
     0x01a252, // green
     0xfded02, // yellow
