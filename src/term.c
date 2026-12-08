@@ -66,14 +66,9 @@ void term_puts(const char *str)
 
 void term_newline()
 {
-    if (cursor_row >= LINES_LIMIT) {
+    if (symb_yn >= display.height - 2 * YSTEP) {
         term_scroll();
-        cursor_row--;
     }
-    // if (symb_yn >= display.height) {
-    //     term_scroll();
-    //     symb_yn -= YSTEP;
-    // }
     draw_block(XSTART+symb_xn, YSTART+symb_yn, BLACK);
     int col = line_end[cursor_row+1];
     line_end[cursor_row++] = cursor_col;
@@ -179,7 +174,6 @@ void term_scroll(void)
         draw_block(i, y, BLACK);
     }
     symb_yn -= YSTEP;
-    // term_newline_cli();
 }
 
 void term_put_mac_address(void)
